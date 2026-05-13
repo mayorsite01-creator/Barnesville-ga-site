@@ -1,1 +1,1164 @@
-LALLALALALALLALALA
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mayor Kelly Hughes | Official Digital Office | Barnesville, Georgia</title>
+
+  <!-- Playfair Display: editorial serif — Tyrone template family -->
+  <!-- Outfit: precise, clean body font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ═══════════════════════════════════════════════
+       DESIGN TOKENS — Barnesville Civic · Royal Blue & White
+    ═══════════════════════════════════════════════ */
+    :root {
+      /* ── PALETTE ── */
+      --royal:        #1a3a8f;   /* Royal Blue — primary */
+      --royal-deep:   #0f256b;   /* Deeper royal for darks / hero */
+      --royal-dark:   #091a50;   /* Darkest — near-navy for backgrounds */
+      --royal-mid:    #2750b0;   /* Mid royal for hover states */
+      --royal-pale:   #e8eef8;   /* Very pale blue tint for cards */
+      --royal-wash:   #f2f5fc;   /* Barely-there wash */
+      --white:        #ffffff;
+      --off-white:    #f8f9fc;   /* Cool off-white section bg */
+      --silver:       #dde2ea;   /* Light border / rule color */
+      --slate:        #4a5568;   /* Body text */
+      --slate-dark:   #1a2236;   /* Dark headings */
+      --slate-light:  #8896aa;   /* Light label text */
+      --slate-rule:   #dde2ea;   /* Thin rule */
+      --ink:          #0d1526;   /* Near-black, cool-toned */
+
+      /* ── TYPOGRAPHY ── */
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'Outfit', system-ui, sans-serif;
+
+      /* ── SPACING ── */
+      --section-pad: 7rem;
+
+      /* ── MOTION ── */
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ── RESET & BASE ───────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-body);
+      background: var(--white);
+      color: var(--slate);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    ::selection { background: var(--royal); color: var(--white); }
+    .f-display { font-family: var(--font-display); }
+
+    /* ═══════════════════════════════════════════════
+       NAVIGATION
+    ═══════════════════════════════════════════════ */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1.5rem 3rem;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background 0.5s var(--ease-out), padding 0.4s var(--ease-out), border-bottom-color 0.5s ease;
+      border-bottom: 1px solid transparent;
+      background: transparent;
+    }
+    #navbar.scrolled {
+      background: rgba(255,255,255,0.97);
+      border-bottom-color: var(--slate-rule);
+      padding-top: 1rem; padding-bottom: 1rem;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    }
+    .nav-logo-name {
+      font-family: var(--font-display); font-weight: 500; font-size: 1.05rem;
+      color: var(--white); letter-spacing: 0.01em;
+      transition: color 0.4s ease; line-height: 1.2;
+    }
+    .nav-logo-sub {
+      font-family: var(--font-body); font-weight: 300; font-size: 0.58rem;
+      letter-spacing: 0.28em; text-transform: uppercase;
+      color: rgba(255,255,255,0.52); margin-top: 2px; transition: color 0.4s ease;
+    }
+    #navbar.scrolled .nav-logo-name { color: var(--ink); }
+    #navbar.scrolled .nav-logo-sub  { color: var(--slate-light); }
+
+    .nav-links { display: flex; align-items: center; gap: 2.5rem; list-style: none; }
+    .nav-link {
+      font-family: var(--font-body); font-weight: 300; font-size: 0.72rem;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: rgba(255,255,255,0.68); text-decoration: none;
+      transition: color 0.2s ease; position: relative;
+    }
+    .nav-link::after {
+      content: ''; position: absolute; bottom: -2px; left: 0;
+      width: 0; height: 1px; background: rgba(255,255,255,0.7);
+      transition: width 0.3s var(--ease-out);
+    }
+    .nav-link:hover { color: #fff; }
+    .nav-link:hover::after { width: 100%; }
+    #navbar.scrolled .nav-link { color: var(--slate-light); }
+    #navbar.scrolled .nav-link:hover { color: var(--slate-dark); }
+    #navbar.scrolled .nav-link::after { background: var(--royal); }
+
+    .btn-nav-support {
+      font-family: var(--font-body); font-weight: 500; font-size: 0.68rem;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--royal); background: var(--white); border: none;
+      padding: 0.6rem 1.3rem; text-decoration: none;
+      transition: background 0.22s ease, transform 0.18s ease, box-shadow 0.22s ease;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-nav-support:hover {
+      background: var(--off-white); transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(26,58,143,0.22);
+    }
+    .btn-nav-support:active { transform: translateY(0); }
+
+    #menu-btn {
+      display: none; flex-direction: column; gap: 5px;
+      padding: 4px; background: none; border: none; cursor: pointer;
+    }
+    #menu-btn span { display: block; width: 22px; height: 1px; background: white; transition: background 0.3s ease; }
+    #navbar.scrolled #menu-btn span { background: var(--ink); }
+
+    @media (max-width: 1023px) {
+      #navbar { padding: 1.2rem 1.5rem; }
+      .nav-links { display: none; }
+      #menu-btn { display: flex; }
+    }
+    #mobile-menu {
+      display: none; flex-direction: column; gap: 1.25rem;
+      padding: 1.5rem 1.5rem 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1); margin-top: 0.5rem;
+    }
+    #mobile-menu.open { display: flex; }
+    #navbar.scrolled #mobile-menu { border-top-color: var(--slate-rule); }
+    .mobile-link {
+      font-family: var(--font-body); font-weight: 300; font-size: 0.85rem;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: rgba(255,255,255,0.8); text-decoration: none;
+    }
+    #navbar.scrolled .mobile-link { color: var(--slate); }
+
+
+    /* ═══════════════════════════════════════════════
+       HERO — Deep royal blue, white accents
+       Spoke pattern: subtle radiating lines from center-right,
+       evoking a wagon wheel / buggy wheel — nod to the city's identity
+    ═══════════════════════════════════════════════ */
+    #hero {
+      min-height: 100svh;
+      background-color: var(--ink);
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 80px 80px;
+      position: relative;
+      display: flex; align-items: center; overflow: hidden;
+    }
+    /* Royal blue radial glow — top right quadrant */
+    #hero .royal-glow {
+      position: absolute; top: -180px; right: -180px;
+      width: 700px; height: 700px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(26,58,143,0.28) 0%, transparent 68%);
+      pointer-events: none;
+    }
+    /* Diagonal accent — clean, modern, slightly directional */
+    #hero .speed-line {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(
+        112deg,
+        transparent 0%, transparent 50%,
+        rgba(26,58,143,0.07) 50%, rgba(26,58,143,0.07) 58%,
+        transparent 58%, transparent 100%
+      );
+    }
+    #hero::before {
+      content: ''; position: absolute;
+      top: -100px; right: -100px;
+      width: 520px; height: 520px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.06); pointer-events: none;
+    }
+    #hero::after {
+      content: ''; position: absolute;
+      top: -20px; right: -20px;
+      width: 300px; height: 300px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.04); pointer-events: none;
+    }
+    /* Second outer ring — wheel spoke feel */
+    .hero-ring-outer {
+      position: absolute; top: -220px; right: -220px;
+      width: 800px; height: 800px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.03); pointer-events: none;
+    }
+    .hero-corner {
+      position: absolute; bottom: 3rem; left: 3rem;
+      width: 140px; height: 140px;
+      border-left: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      pointer-events: none;
+    }
+    .hero-bottom-rule {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--slate-rule), transparent);
+    }
+    .hero-inner {
+      position: relative; z-index: 2;
+      width: 100%; max-width: 1200px; margin: 0 auto;
+      padding: 9rem 3rem 6rem;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+    }
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; padding: 8rem 1.5rem 5rem; gap: 3rem; }
+    }
+
+    .live-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-body); font-weight: 300; font-size: 0.6rem;
+      letter-spacing: 0.3em; text-transform: uppercase;
+      color: rgba(255,255,255,0.62); border: 1px solid rgba(255,255,255,0.18);
+      padding: 5px 12px 5px 8px; border-radius: 100px; margin-bottom: 2.5rem;
+    }
+    .live-dot {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: var(--white); box-shadow: 0 0 8px rgba(255,255,255,0.85);
+      animation: live-pulse 2.8s ease-in-out infinite;
+    }
+    @keyframes live-pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    .hero-headline {
+      font-family: var(--font-display); font-weight: 400;
+      font-size: clamp(2.4rem, 4vw, 3.6rem); line-height: 1.1;
+      color: var(--white); letter-spacing: -0.01em; margin-bottom: 1.5rem;
+    }
+    .hero-headline em { font-style: italic; color: rgba(200,215,255,0.95); }
+
+    .hero-sub {
+      font-family: var(--font-display); font-style: italic; font-weight: 400;
+      font-size: 1.15rem; color: rgba(200,215,255,0.72);
+      margin-bottom: 1.5rem; line-height: 1.5;
+    }
+    .hero-body {
+      font-weight: 300; font-size: 0.9rem; line-height: 1.8;
+      color: rgba(200,212,230,0.72); max-width: 420px; margin-bottom: 2.75rem;
+    }
+
+    #hero-cta-row { display: flex; flex-direction: column; gap: 0.6rem; }
+    .hero-cta-btn {
+      display: flex; align-items: center; justify-content: center;
+      gap: 0.5rem; height: 50px; padding: 0 1.75rem; white-space: nowrap;
+      font-family: var(--font-body); font-weight: 500; font-size: 0.7rem;
+      letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.22s ease, background 0.22s ease, color 0.22s ease;
+    }
+    @media (min-width: 640px) {
+      #hero-cta-row { flex-direction: row; align-items: stretch; }
+      .hero-cta-btn { flex: 1; height: auto; min-height: 50px; }
+    }
+    .btn-primary {
+      background: var(--royal); color: var(--white); border: 1px solid var(--royal);
+    }
+    .btn-primary:hover {
+      background: var(--royal-mid); border-color: var(--royal-mid);
+      transform: translateY(-2px); box-shadow: 0 8px 28px rgba(26,58,143,0.45);
+    }
+    .btn-secondary {
+      background: var(--white); color: var(--royal);
+      border: 1px solid rgba(255,255,255,0.9);
+    }
+    .btn-secondary:hover {
+      background: var(--off-white); color: var(--royal-deep);
+      transform: translateY(-1px); box-shadow: 0 4px 18px rgba(255,255,255,0.2);
+    }
+    .btn-outline-white {
+      background: transparent; color: rgba(255,255,255,0.58);
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    .btn-outline-white:hover { color: #fff; border-color: rgba(255,255,255,0.38); transform: translateY(-1px); }
+    .hero-cta-btn:active { transform: translateY(0) !important; }
+
+    .hero-stats {
+      display: flex; align-items: center; gap: 2.5rem;
+      margin-top: 3rem; padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+    .stat-val { font-family: var(--font-display); font-weight: 400; font-size: 1.9rem; color: var(--white); line-height: 1; }
+    .stat-label { font-weight: 300; font-size: 0.58rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--slate-light); margin-top: 5px; }
+    .stat-pipe { width: 1px; height: 32px; background: rgba(255,255,255,0.12); }
+
+    .hero-photo-frame {
+      background: rgba(26,58,143,0.1); border: 1px solid rgba(255,255,255,0.15);
+      aspect-ratio: 3/4; max-width: 340px; width: 100%; margin-left: auto;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .hero-photo-frame::before, .hero-photo-frame::after {
+      content: ''; position: absolute; width: 20px; height: 20px; pointer-events: none;
+    }
+    .hero-photo-frame::before {
+      top: 12px; left: 12px;
+      border-top: 1px solid rgba(255,255,255,0.3); border-left: 1px solid rgba(255,255,255,0.3);
+    }
+    .hero-photo-frame::after {
+      bottom: 12px; right: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.3); border-right: 1px solid rgba(255,255,255,0.3);
+    }
+    .photo-name-plate {
+      position: absolute; bottom: 0; left: 0; right: 0; padding: 1.5rem;
+      background: linear-gradient(to top, rgba(13,21,38,0.95), transparent);
+    }
+
+
+    /* ═══════════════════════════════════════════════
+       ACTION BAR
+    ═══════════════════════════════════════════════ */
+    #action-bar { background: var(--white); border-bottom: 1px solid var(--slate-rule); padding: 0; }
+    .action-bar-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 3rem;
+      display: flex; align-items: stretch;
+    }
+    @media (max-width: 768px) {
+      .action-bar-inner { flex-direction: column; padding: 1rem 1.5rem; gap: 0.5rem; }
+    }
+    .action-btn {
+      display: flex; align-items: center; gap: 10px;
+      padding: 1.25rem 2.25rem;
+      font-family: var(--font-body); font-weight: 400; font-size: 0.72rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--slate-dark); text-decoration: none;
+      border-right: 1px solid var(--slate-rule);
+      transition: background 0.2s ease, color 0.2s ease;
+      white-space: nowrap; cursor: pointer;
+      background: none; border-top: none; border-bottom: none; border-left: none;
+    }
+    .action-btn:first-child { border-left: none; }
+    .action-btn:last-child  { border-right: none; }
+    .action-btn svg { width: 16px; height: 16px; color: var(--royal); flex-shrink: 0; transition: color 0.2s ease, transform 0.2s ease; }
+    .action-btn:hover { background: var(--royal-wash); color: var(--ink); }
+    .action-btn:hover svg { color: var(--royal-mid); transform: scale(1.1); }
+    @media (max-width: 768px) {
+      .action-btn { border-right: none; border-bottom: 1px solid var(--slate-rule); padding: 0.9rem 0.5rem; }
+      .action-btn:last-child { border-bottom: none; }
+    }
+
+
+    /* ═══════════════════════════════════════════════
+       QUICK ACTION CARDS
+    ═══════════════════════════════════════════════ */
+    .ty-ql-section { background: var(--white); border-bottom: 1px solid var(--slate-rule); padding: 5rem 2rem; }
+    .ty-ql-inner   { max-width: 1120px; margin: 0 auto; }
+    .ty-ql-eyebrow {
+      font-family: var(--font-body); font-weight: 300; font-size: 0.62rem;
+      letter-spacing: 0.32em; text-transform: uppercase;
+      color: var(--royal); text-align: center; margin-bottom: 2.5rem;
+    }
+    .ty-ql-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem; justify-items: center; align-items: start;
+    }
+    @media (max-width: 900px) { .ty-ql-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; } }
+    .ty-ql-card {
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: flex-start; text-align: center; width: 100%;
+      padding: 2.5rem 2rem; background: var(--white);
+      border: 1px solid var(--slate-rule); text-decoration: none;
+      position: relative; overflow: hidden;
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s ease;
+    }
+    .ty-ql-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: var(--royal); transform: scaleX(0); transform-origin: left;
+      transition: transform 0.35s var(--ease-out);
+    }
+    .ty-ql-card:hover { transform: translateY(-5px); box-shadow: 0 18px 48px rgba(13,21,38,0.1); border-color: rgba(26,58,143,0.28); }
+    .ty-ql-card:hover::before { transform: scaleX(1); }
+    .ty-ql-icon-ring {
+      width: 52px; height: 52px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--ink) 0%, var(--royal) 100%);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.25rem; box-shadow: 0 6px 18px rgba(26,58,143,0.28);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .ty-ql-card:hover .ty-ql-icon-ring { transform: scale(1.08); box-shadow: 0 10px 28px rgba(26,58,143,0.42); }
+    .ty-ql-lucide  { width: 22px; height: 22px; color: #fff; stroke-width: 1.75; }
+    .ty-ql-title   { font-family: var(--font-display); font-weight: 500; font-size: 1.15rem; color: var(--ink); line-height: 1.2; margin-bottom: 0.4rem; }
+    .ty-ql-sub     { font-family: var(--font-body); font-weight: 300; font-size: 0.78rem; color: var(--slate-light); line-height: 1.5; margin-bottom: 1.5rem; }
+    .ty-ql-cta {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-family: var(--font-body); font-weight: 500; font-size: 0.65rem;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--royal); border-bottom: 1px solid var(--slate-rule);
+      padding-bottom: 2px; transition: color 0.2s ease, border-color 0.2s ease; margin-top: auto;
+    }
+    .ty-ql-card:hover .ty-ql-cta { color: var(--ink); border-color: var(--ink); }
+    .ty-ql-cta-arrow { width: 12px; height: 12px; transition: transform 0.2s ease; }
+    .ty-ql-card:hover .ty-ql-cta-arrow { transform: translateX(3px); }
+
+
+    /* ═══════════════════════════════════════════════
+       UPCOMING EVENTS
+    ═══════════════════════════════════════════════ */
+    .ty-ev-section { background: var(--off-white); padding: 6rem 2rem; }
+    .ty-ev-inner   { max-width: 1120px; margin: 0 auto; }
+    .ty-ev-header  { text-align: center; margin-bottom: 3.5rem; }
+    .ty-ev-grid    { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; justify-items: stretch; }
+    @media (max-width: 960px) { .ty-ev-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px)  { .ty-ev-grid { grid-template-columns: 1fr; } }
+    .ty-ev-card {
+      background: var(--white); border: 1px solid var(--slate-rule);
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      overflow: hidden; transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+    }
+    .ty-ev-card:hover { transform: translateY(-4px); box-shadow: 0 16px 44px rgba(13,21,38,0.09); }
+    .ty-ev-date {
+      width: 100%; background: var(--ink); padding: 1.5rem 1.5rem 1.25rem;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 1px; position: relative;
+    }
+    /* Royal blue top accent on date blocks */
+    .ty-ev-date::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 2px; background: var(--royal);
+    }
+    .ty-ev-month   { font-family: var(--font-body); font-weight: 300; font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(200,215,255,0.7); }
+    .ty-ev-day     { font-family: var(--font-display); font-weight: 400; font-size: 3rem; color: var(--white); line-height: 1; }
+    .ty-ev-year    { font-family: var(--font-body); font-weight: 300; font-size: 0.6rem; letter-spacing: 0.2em; color: rgba(200,215,255,0.38); }
+    .ty-ev-divider { width: 32px; height: 1px; background: var(--royal); margin: 1.25rem auto 0; flex-shrink: 0; }
+    .ty-ev-body    { padding: 1.25rem 1.5rem 0.75rem; flex: 1; display: flex; flex-direction: column; align-items: center; }
+    .ty-ev-tag     { font-family: var(--font-body); font-weight: 500; font-size: 0.58rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--royal); margin-bottom: 0.6rem; }
+    .ty-ev-title   { font-family: var(--font-display); font-weight: 500; font-size: 1.15rem; color: var(--ink); line-height: 1.3; margin-bottom: 0.6rem; }
+    .ty-ev-location { font-family: var(--font-body); font-weight: 300; font-size: 0.75rem; color: var(--slate-light); line-height: 1.5; }
+    .ty-ev-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      margin: 1rem 1.5rem 1.5rem; padding: 0.6rem 1.4rem;
+      font-family: var(--font-body); font-weight: 500; font-size: 0.65rem;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--ink); background: transparent; border: 1px solid var(--slate-rule);
+      text-decoration: none; align-self: center;
+      transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.18s ease;
+    }
+    .ty-ev-btn:hover { background: var(--royal-wash); border-color: var(--royal); color: var(--royal); transform: translateY(-1px); }
+
+
+    /* ═══════════════════════════════════════════════
+       STRATEGIC VISION / PLAN CARDS
+    ═══════════════════════════════════════════════ */
+    #plan { background: var(--off-white); padding: var(--section-pad) 3rem; }
+    @media (max-width: 768px) { #plan { padding: 5rem 1.5rem; } }
+    .section-eyebrow { font-weight: 300; font-size: 0.62rem; letter-spacing: 0.32em; text-transform: uppercase; color: var(--royal); margin-bottom: 1rem; }
+    .section-title { font-family: var(--font-display); font-weight: 400; font-size: clamp(2rem, 3.5vw, 3rem); color: var(--slate-dark); line-height: 1.15; margin-bottom: 1.25rem; }
+    .section-title em { font-style: italic; color: var(--ink); }
+    .section-intro { font-weight: 300; font-size: 0.88rem; line-height: 1.85; color: var(--slate-light); max-width: 520px; margin: 0 auto; }
+    .section-rule { display: block; width: 32px; height: 1px; background: var(--royal); margin: 1.25rem auto 0; }
+    .plan-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; margin-top: 4rem;
+      border: 1px solid var(--slate-rule); background: var(--slate-rule);
+    }
+    @media (max-width: 900px) { .plan-grid { grid-template-columns: 1fr; } }
+    .plan-card { background: var(--white); padding: 2.5rem 2rem; position: relative; overflow: hidden; transition: background 0.25s ease; }
+    .plan-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 2px; background: var(--royal); transform: scaleX(0);
+      transform-origin: left; transition: transform 0.35s var(--ease-out);
+    }
+    .plan-card:hover { background: var(--royal-wash); }
+    .plan-card:hover::before { transform: scaleX(1); }
+    .card-pillar { font-weight: 300; font-size: 0.58rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--royal); margin-bottom: 1.5rem; }
+    .card-icon {
+      width: 42px; height: 42px; border: 1px solid var(--slate-rule); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem;
+      background: var(--royal-pale); transition: border-color 0.25s ease, background 0.25s ease;
+    }
+    .plan-card:hover .card-icon { border-color: var(--royal); background: rgba(26,58,143,0.12); }
+    .card-icon svg { width: 18px; height: 18px; color: var(--royal); }
+    .card-title { font-family: var(--font-display); font-weight: 500; font-size: 1.35rem; color: var(--ink); margin-bottom: 0.75rem; line-height: 1.2; }
+    .card-body  { font-weight: 300; font-size: 0.83rem; line-height: 1.85; color: var(--slate); }
+
+
+    /* ═══════════════════════════════════════════════
+       ABOUT — Dark section, white accents
+    ═══════════════════════════════════════════════ */
+    #about { background: var(--ink); padding: var(--section-pad) 3rem; position: relative; overflow: hidden; }
+    @media (max-width: 768px) { #about { padding: 5rem 1.5rem; } }
+    #about::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    #about .royal-accent {
+      position: absolute; top: -200px; right: -200px;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(26,58,143,0.14) 0%, transparent 68%);
+      pointer-events: none;
+    }
+    .about-inner {
+      position: relative; z-index: 2; max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 380px 1fr; gap: 6rem; align-items: start;
+    }
+    @media (max-width: 960px) { .about-inner { grid-template-columns: 1fr; gap: 3rem; } }
+    .about-photo-frame {
+      border: 1px solid rgba(255,255,255,0.12); aspect-ratio: 3/4;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; background: rgba(26,58,143,0.08);
+    }
+    .about-name-card { border: 1px solid rgba(255,255,255,0.08); padding: 1.25rem 1.5rem; margin-top: 1.25rem; }
+    .about-eyebrow   { font-weight: 300; font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(200,215,255,0.55); margin-bottom: 1.5rem; }
+    .about-title     { font-family: var(--font-display); font-weight: 400; font-size: clamp(2rem, 3vw, 2.75rem); color: var(--white); line-height: 1.15; margin-bottom: 2.25rem; }
+    .about-title em  { font-style: italic; color: rgba(200,215,255,0.9); }
+    .about-body      { font-weight: 300; font-size: 0.875rem; line-height: 1.95; color: rgba(200,212,230,0.75); }
+    .about-body p + p { margin-top: 1.25rem; }
+    .about-tags      { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
+    .about-tag       { font-weight: 300; font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(200,215,255,0.6); border: 1px solid rgba(255,255,255,0.14); padding: 4px 12px; }
+    .about-actions   { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.5rem; }
+    .btn-light {
+      font-family: var(--font-body); font-weight: 500; font-size: 0.68rem;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      background: var(--royal); color: var(--white); border: 1px solid var(--royal);
+      padding: 0.75rem 1.5rem; text-decoration: none;
+      transition: background 0.22s ease, transform 0.18s ease, box-shadow 0.22s ease;
+    }
+    .btn-light:hover { background: var(--royal-mid); border-color: var(--royal-mid); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(26,58,143,0.42); }
+    .btn-ghost-white {
+      font-family: var(--font-body); font-weight: 400; font-size: 0.68rem;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      background: transparent; color: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.16);
+      padding: 0.75rem 1.5rem; text-decoration: none;
+      transition: color 0.22s ease, border-color 0.22s ease, transform 0.18s ease;
+    }
+    .btn-ghost-white:hover { color: #fff; border-color: rgba(255,255,255,0.38); transform: translateY(-1px); }
+
+
+    /* ═══════════════════════════════════════════════
+       CONTACT
+    ═══════════════════════════════════════════════ */
+    #contact { background: var(--white); padding: var(--section-pad) 3rem; }
+    @media (max-width: 768px) { #contact { padding: 5rem 1.5rem; } }
+    .contact-inner { max-width: 640px; margin: 0 auto; }
+    .form-card { border: 1px solid var(--slate-rule); padding: 3rem; background: var(--white); margin-top: 3rem; }
+    @media (max-width: 640px) { .form-card { padding: 2rem 1.25rem; } }
+    label { display: block; font-weight: 400; font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--slate-dark); margin-bottom: 0.5rem; }
+    .form-input {
+      width: 100%; background: var(--off-white); border: 1px solid var(--slate-rule);
+      color: var(--ink); font-family: var(--font-body); font-weight: 300; font-size: 0.875rem;
+      padding: 0.8rem 1rem; outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      appearance: none; border-radius: 0;
+    }
+    .form-input:focus { border-color: var(--royal); background: var(--white); box-shadow: 0 0 0 3px rgba(26,58,143,0.1); }
+    .form-input::placeholder { color: var(--slate-light); font-weight: 300; }
+    .btn-form-submit {
+      width: 100%; padding: 1rem; background: var(--ink); color: var(--white);
+      font-family: var(--font-body); font-weight: 500; font-size: 0.7rem;
+      letter-spacing: 0.22em; text-transform: uppercase; border: none; cursor: pointer;
+      transition: background 0.22s ease, transform 0.18s ease; border-radius: 0;
+    }
+    .btn-form-submit:hover { background: var(--royal); transform: translateY(-1px); }
+    .btn-form-submit:active { transform: translateY(0); }
+
+
+    /* ═══════════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════════ */
+    footer { background: var(--off-white); border-top: 1px solid var(--slate-rule); padding: 3rem; }
+    @media (max-width: 768px) { footer { padding: 2.5rem 1.5rem; } }
+    .footer-inner  { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 2rem; }
+    .footer-top    { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--slate-rule); }
+    .footer-name   { font-family: var(--font-display); font-weight: 500; font-size: 1.1rem; color: var(--ink); }
+    .footer-sub    { font-weight: 300; font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--slate-light); margin-top: 3px; }
+    .footer-links  { display: flex; align-items: center; gap: 2rem; list-style: none; flex-wrap: wrap; }
+    .footer-link   { font-weight: 300; font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--slate-light); text-decoration: none; transition: color 0.2s ease; }
+    .footer-link:hover { color: var(--slate-dark); }
+    .footer-support { font-weight: 500; font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--royal); text-decoration: none; transition: color 0.2s ease; }
+    .footer-support:hover { color: var(--ink); }
+    .footer-legal  { font-weight: 300; font-size: 0.7rem; color: var(--slate-light); line-height: 1.7; text-align: center; }
+
+
+    /* ═══════════════════════════════════════════════
+       FADE UP
+    ═══════════════════════════════════════════════ */
+    .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out); }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ═══════════════════════════════════════════════
+       SCROLLBAR
+    ═══════════════════════════════════════════════ */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--white); }
+    ::-webkit-scrollbar-thumb { background: var(--royal-pale); border-radius: 0; }
+  </style>
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════════
+       NAVIGATION
+  ════════════════════════════════════════════ -->
+  <nav id="navbar">
+    <a href="#" style="text-decoration:none;">
+      <div class="nav-logo-name">City of Barnesville</div>
+      <div class="nav-logo-sub">Mayor Kelly Hughes · Official Digital Office</div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#plan"    class="nav-link">Vision</a></li>
+      <li><a href="#about"   class="nav-link">About</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+      <li><a href="#contact" class="nav-link">Get Involved</a></li>
+      <li>
+        <a href="#contact" class="btn-nav-support">
+          <svg xmlns="http://www.w3.org/2000/svg" style="width:13px;height:13px;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+          </svg>
+          Contact Mayor Hughes
+        </a>
+      </li>
+    </ul>
+
+    <button id="menu-btn" aria-label="Open menu">
+      <span></span><span></span><span style="width:14px;"></span>
+    </button>
+
+    <div id="mobile-menu">
+      <a href="#plan"    class="mobile-link" onclick="closeMobileMenu()">Vision</a>
+      <a href="#about"   class="mobile-link" onclick="closeMobileMenu()">About</a>
+      <a href="#contact" class="mobile-link" onclick="closeMobileMenu()">Contact</a>
+      <a href="#contact" class="mobile-link" onclick="closeMobileMenu()">Get Involved</a>
+      <a href="#contact" class="btn-nav-support" style="align-self:flex-start;color:var(--royal);" onclick="closeMobileMenu()">✉ Contact Mayor Hughes</a>
+    </div>
+  </nav>
+
+
+  <!-- ════════════════════════════════════════════
+       HERO
+  ════════════════════════════════════════════ -->
+  <section id="hero">
+    <div class="royal-glow"></div>
+    <div class="speed-line"></div>
+    <div class="hero-ring-outer"></div>
+    <div class="hero-corner"></div>
+    <div class="hero-bottom-rule"></div>
+
+    <div class="hero-inner">
+
+      <!-- Left: Text -->
+      <div>
+        <div class="live-badge fade-up" style="transition-delay:0.05s">
+          <span class="live-dot"></span>
+          The Buggy Capital of the World · Official Digital Office
+        </div>
+
+        <h1 class="hero-headline fade-up" style="transition-delay:0.12s">
+          Heritage Worth<br/>
+          Sharing With<br/>
+          <em>Every Single</em><br/>
+          Barnesville Resident.
+        </h1>
+
+        <p class="hero-sub fade-up" style="transition-delay:0.2s">
+          Barnesville, Georgia — Where a Proud Past<br/>Drives an Accessible Future.
+        </p>
+
+        <p class="hero-body fade-up" style="transition-delay:0.26s">
+          Mayor Kelly Hughes is modernizing how Barnesville shares its extraordinary identity — ensuring that the Buggy Capital of the World and everything that makes this city remarkable is fully accessible to every resident, on every device, regardless of ability. Our history belongs to everyone.
+        </p>
+
+        <div class="fade-up" style="transition-delay:0.33s">
+          <div id="hero-cta-row">
+            <a href="#plan"    class="hero-cta-btn btn-primary">See the Vision</a>
+            <a href="#contact" class="hero-cta-btn btn-secondary">
+              <svg xmlns="http://www.w3.org/2000/svg" style="width:14px;height:14px;flex-shrink:0;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+              </svg>
+              Contact Mayor Hughes
+            </a>
+            <a href="#about" class="hero-cta-btn btn-outline-white">Meet the Mayor</a>
+          </div>
+        </div>
+
+        <div class="hero-stats fade-up" style="transition-delay:0.42s">
+          <div>
+            <div class="stat-val">1826</div>
+            <div class="stat-label">Est.</div>
+          </div>
+          <div class="stat-pipe"></div>
+          <div>
+            <div class="stat-val">ADA</div>
+            <div class="stat-label">Title II Ready</div>
+          </div>
+          <div class="stat-pipe"></div>
+          <div>
+            <div class="stat-val">24/7</div>
+            <div class="stat-label">City Access</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Photo -->
+      <div class="fade-up" style="transition-delay:0.18s">
+        <div class="hero-photo-frame">
+          <!-- ── REPLACE with:
+               <img src="images/mayor-kelly-hughes.jpg" alt="Mayor Kelly Hughes"
+                    style="width:100%;height:100%;object-fit:cover;object-position:top;" />
+          ── -->
+          <div style="opacity:0.28; display:flex; flex-direction:column; align-items:center; gap:0.75rem;">
+            <svg xmlns="http://www.w3.org/2000/svg" style="width:56px;height:56px;color:rgba(200,215,255,0.9);" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="0.75">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+            </svg>
+            <span style="font-size:0.6rem;letter-spacing:0.25em;color:rgba(200,215,255,0.7);text-transform:uppercase;">Official Photo</span>
+          </div>
+          <div class="photo-name-plate">
+            <div style="font-family:var(--font-display);font-size:1rem;color:white;font-weight:400;">Kelly Hughes</div>
+            <div style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(200,215,255,0.6);margin-top:3px;">Mayor · Barnesville, Georgia</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════
+       ACTION BAR
+  ════════════════════════════════════════════ -->
+  <div id="action-bar">
+    <div class="action-bar-inner">
+
+      <button class="action-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+        </svg>
+        Contact Mayor Hughes
+      </button>
+
+      <a href="#" class="action-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75z" />
+        </svg>
+        Buggy Days Festival
+      </a>
+
+      <a href="#" class="action-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z" />
+        </svg>
+        Pay Utilities Online
+      </a>
+
+      <a href="#" class="action-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+        </svg>
+        Public Records &amp; Transparency
+      </a>
+
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════════════════
+       QUICK ACTION CARDS
+  ════════════════════════════════════════════ -->
+  <section id="quick-links" class="ty-ql-section">
+    <div class="ty-ql-inner">
+
+      <p class="ty-ql-eyebrow fade-up">Barnesville City Services</p>
+
+      <div class="ty-ql-grid">
+
+        <!-- Card 1: Buggy Days & Heritage -->
+        <a href="#" target="_blank" rel="noopener" class="ty-ql-card fade-up" style="transition-delay:0.06s">
+          <div class="ty-ql-icon-ring">
+            <i data-lucide="star" class="ty-ql-lucide"></i>
+          </div>
+          <span class="ty-ql-title">Buggy Days Festival</span>
+          <span class="ty-ql-sub">Barnesville's world-famous annual heritage celebration</span>
+          <span class="ty-ql-cta">
+            Learn More
+            <i data-lucide="arrow-right" class="ty-ql-cta-arrow"></i>
+          </span>
+        </a>
+
+        <!-- Card 2: Pay Utilities -->
+        <a href="#" target="_blank" rel="noopener" class="ty-ql-card fade-up" style="transition-delay:0.13s">
+          <div class="ty-ql-icon-ring">
+            <i data-lucide="credit-card" class="ty-ql-lucide"></i>
+          </div>
+          <span class="ty-ql-title">Pay Utilities</span>
+          <span class="ty-ql-sub">Water, sewer &amp; sanitation — online 24/7</span>
+          <span class="ty-ql-cta">
+            Access Portal
+            <i data-lucide="arrow-right" class="ty-ql-cta-arrow"></i>
+          </span>
+        </a>
+
+        <!-- Card 3: Contact Mayor -->
+        <a href="#contact" class="ty-ql-card fade-up" style="transition-delay:0.20s">
+          <div class="ty-ql-icon-ring">
+            <i data-lucide="mail" class="ty-ql-lucide"></i>
+          </div>
+          <span class="ty-ql-title">Contact Mayor Hughes</span>
+          <span class="ty-ql-sub">Send a direct, secure message to City Hall</span>
+          <span class="ty-ql-cta">
+            Get in Touch
+            <i data-lucide="arrow-right" class="ty-ql-cta-arrow"></i>
+          </span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════
+       UPCOMING EVENTS
+  ════════════════════════════════════════════ -->
+  <section id="events" class="ty-ev-section">
+    <div class="ty-ev-inner">
+
+      <div class="ty-ev-header fade-up">
+        <p class="section-eyebrow" style="text-align:center;">What's Happening</p>
+        <h2 class="section-title" style="text-align:center; margin-bottom:0;">
+          Upcoming in <em>Barnesville</em>
+        </h2>
+        <span class="section-rule" style="margin:1.25rem auto 0;"></span>
+      </div>
+
+      <div class="ty-ev-grid">
+
+        <!-- Event 1 -->
+        <div class="ty-ev-card fade-up" style="transition-delay:0.08s">
+          <div class="ty-ev-date">
+            <span class="ty-ev-month">Jul</span>
+            <span class="ty-ev-day">08</span>
+            <span class="ty-ev-year">2025</span>
+          </div>
+          <div class="ty-ev-divider"></div>
+          <div class="ty-ev-body">
+            <p class="ty-ev-tag">City Council</p>
+            <h3 class="ty-ev-title">Barnesville City Council Regular Meeting</h3>
+            <p class="ty-ev-location">
+              <i data-lucide="map-pin" style="width:12px;height:12px;display:inline;vertical-align:middle;margin-right:4px;"></i>
+              Barnesville City Hall · 7:00 PM
+            </p>
+          </div>
+          <a href="#" class="ty-ev-btn">
+            Learn More
+            <i data-lucide="chevron-right" style="width:13px;height:13px;"></i>
+          </a>
+        </div>
+
+        <!-- Event 2 — Buggy Days anchor event -->
+        <div class="ty-ev-card fade-up" style="transition-delay:0.16s">
+          <div class="ty-ev-date">
+            <span class="ty-ev-month">Sep</span>
+            <span class="ty-ev-day">20</span>
+            <span class="ty-ev-year">2025</span>
+          </div>
+          <div class="ty-ev-divider"></div>
+          <div class="ty-ev-body">
+            <p class="ty-ev-tag">Buggy Days Festival</p>
+            <h3 class="ty-ev-title">Barnesville Buggy Days — Annual Heritage Festival</h3>
+            <p class="ty-ev-location">
+              <i data-lucide="map-pin" style="width:12px;height:12px;display:inline;vertical-align:middle;margin-right:4px;"></i>
+              Historic Downtown Barnesville · 9:00 AM
+            </p>
+          </div>
+          <a href="#" class="ty-ev-btn">
+            Learn More
+            <i data-lucide="chevron-right" style="width:13px;height:13px;"></i>
+          </a>
+        </div>
+
+        <!-- Event 3 -->
+        <div class="ty-ev-card fade-up" style="transition-delay:0.24s">
+          <div class="ty-ev-date">
+            <span class="ty-ev-month">Aug</span>
+            <span class="ty-ev-day">12</span>
+            <span class="ty-ev-year">2025</span>
+          </div>
+          <div class="ty-ev-divider"></div>
+          <div class="ty-ev-body">
+            <p class="ty-ev-tag">Community</p>
+            <h3 class="ty-ev-title">Lamar County Farmers Market &amp; Crafts Fair</h3>
+            <p class="ty-ev-location">
+              <i data-lucide="map-pin" style="width:12px;height:12px;display:inline;vertical-align:middle;margin-right:4px;"></i>
+              Downtown Barnesville Courthouse Square · 8:00 AM
+            </p>
+          </div>
+          <a href="#" class="ty-ev-btn">
+            Learn More
+            <i data-lucide="chevron-right" style="width:13px;height:13px;"></i>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════
+       STRATEGIC VISION — 3 pillars
+  ════════════════════════════════════════════ -->
+  <section id="plan">
+    <div style="max-width:1200px;margin:0 auto;">
+      <div class="text-center fade-up" style="max-width:600px;margin:0 auto 0;">
+        <p class="section-eyebrow">A Clear Agenda for Barnesville</p>
+        <h2 class="section-title">The <em>Strategic Vision</em></h2>
+        <span class="section-rule"></span>
+        <p class="section-intro" style="margin-top:1.25rem;">
+          Three focused pillars — each one built to ensure that the Buggy Capital of the World is as accessible, welcoming, and forward-thinking in its governance as it has always been in its spirit.
+        </p>
+      </div>
+
+      <div class="plan-grid fade-up" style="transition-delay:0.1s">
+
+        <!-- Pillar 1: Heritage & The Buggy Capital Identity -->
+        <div class="plan-card">
+          <p class="card-pillar">Pillar One</p>
+          <div class="card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75z" />
+            </svg>
+          </div>
+          <h3 class="card-title">The Buggy Capital Identity</h3>
+          <p class="card-body">
+            Barnesville's designation as the Buggy Capital of the World is not a marketing slogan — it is a hard-won, historically verified title rooted in the city's extraordinary 19th-century manufacturing heritage. Mayor Hughes is committed to investing in the Buggy Days Festival, the historic downtown corridor, and the cultural programming that keeps this remarkable identity alive and shared with the world.
+          </p>
+        </div>
+
+        <!-- Pillar 2: ADA Title II — Heritage for Every Resident -->
+        <div class="plan-card">
+          <p class="card-pillar">Pillar Two</p>
+          <div class="card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
+            </svg>
+          </div>
+          <h3 class="card-title">Heritage for <em style="font-style:italic;">Every</em> Resident</h3>
+          <p class="card-body">
+            Barnesville's history is too important to be accessible only to some. New federal ADA Title II rules require cities to make all digital services fully accessible to residents with disabilities by 2026 — and Mayor Hughes believes Barnesville shouldn't wait. If you have a visual impairment, a mobility challenge, or use assistive technology, you deserve the same seamless access to City Hall, to Buggy Days information, to public records, and to your mayor as every other citizen of the Buggy Capital.
+          </p>
+        </div>
+
+        <!-- Pillar 3: Economic & Community Growth -->
+        <div class="plan-card">
+          <p class="card-pillar">Pillar Three</p>
+          <div class="card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941" />
+            </svg>
+          </div>
+          <h3 class="card-title">Growth Rooted in Community</h3>
+          <p class="card-body">
+            The Buggy Capital of the World has always been a place that makes things — and Mayor Hughes is committed to building on that legacy of industry and ingenuity. From supporting small businesses along the downtown corridor to streamlining permits and city services, Barnesville under Mayor Hughes is a city investing in the infrastructure, connectivity, and quality of life that will carry Lamar County forward for the next generation.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════
+       ABOUT
+  ════════════════════════════════════════════ -->
+  <section id="about">
+    <div class="royal-accent"></div>
+    <div class="about-inner">
+
+      <!-- Left: Photo + name card -->
+      <div class="fade-up">
+        <div class="about-photo-frame">
+          <!-- ── REPLACE with:
+               <img src="images/mayor-kelly-hughes-about.jpg" alt="Mayor Kelly Hughes"
+                    style="width:100%;height:100%;object-fit:cover;object-position:top;" />
+          ── -->
+          <div style="opacity:0.28; display:flex; flex-direction:column; align-items:center; gap:0.75rem;">
+            <svg xmlns="http://www.w3.org/2000/svg" style="width:56px;height:56px;color:rgba(200,215,255,0.9);" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="0.75">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+            </svg>
+            <span style="font-size:0.6rem;letter-spacing:0.25em;color:rgba(200,215,255,0.7);text-transform:uppercase;">Official Photo</span>
+          </div>
+          <div style="position:absolute;bottom:0;left:0;right:0;height:6rem;background:linear-gradient(to top, rgba(13,21,38,0.9), transparent);"></div>
+        </div>
+
+        <div class="about-name-card">
+          <div style="width:28px;height:1px;background:var(--royal);margin-bottom:0.85rem;"></div>
+          <div style="font-size:0.58rem;letter-spacing:0.25em;text-transform:uppercase;color:rgba(200,215,255,0.5);margin-bottom:0.35rem;">Mayor · Barnesville, Georgia</div>
+          <div style="font-family:var(--font-display);font-size:1.2rem;color:white;font-weight:400;">Kelly Hughes</div>
+        </div>
+      </div>
+
+      <!-- Right: Bio — anchored in the Buggy Capital identity -->
+      <div class="fade-up" style="transition-delay:0.15s">
+        <p class="about-eyebrow">About Mayor Hughes</p>
+        <h2 class="about-title">
+          Proud of Where We Come From.<br/>
+          <em>Building Where We're Going.</em>
+        </h2>
+
+        <div class="about-body">
+          <p>Mayor Kelly Hughes leads the City of Barnesville, Georgia with an understanding that this community carries something rare: a genuinely unique identity that no other city on earth can claim. As the Buggy Capital of the World — a title rooted in Barnesville's history as one of the foremost manufacturers of horse-drawn carriages in 19th-century America — this is a city that has always built things worth being proud of. Mayor Hughes is committed to making sure that spirit is very much alive.</p>
+          <p>With a background in [insert field — e.g., public administration, community leadership, business], Mayor Hughes brings a deep love for Barnesville and a clear-eyed sense of the work ahead. She believes that a city's greatest asset is its people, and that good governance means making sure every single one of them — regardless of age, ability, or background — has full, easy access to the services and information they deserve.</p>
+          <p>That conviction is at the heart of Mayor Hughes's commitment to ADA Title II digital accessibility. Barnesville's history belongs to every resident, not just the ones who can easily navigate a conventional website. Every person who calls this city home should be able to reach City Hall, access public records, learn about Buggy Days, and contact their mayor from any device with zero barriers in their way.</p>
+          <p>Mayor Hughes believes that the Buggy Capital of the World built something remarkable once — and it can do it again. This digital office is the beginning of that next chapter: a Barnesville that is as modern and accessible as its heritage is rich and proud.</p>
+        </div>
+
+        <div class="about-tags">
+          <span class="about-tag">Barnesville Leader</span>
+          <span class="about-tag">Buggy Capital of the World</span>
+          <span class="about-tag">ADA Title II Champion</span>
+          <span class="about-tag">Lamar County Seat</span>
+        </div>
+
+        <div class="about-actions">
+          <a href="#contact" class="btn-light">Get Involved</a>
+          <a href="#" class="btn-ghost-white">★ Support the Vision</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════
+       CONTACT
+  ════════════════════════════════════════════ -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div class="text-center fade-up">
+        <p class="section-eyebrow">We Are Listening</p>
+        <h2 class="section-title" style="margin-bottom:0;">Get in <em>Touch</em></h2>
+        <span class="section-rule" style="margin-top:1.25rem;"></span>
+        <p class="section-intro" style="margin-top:1.25rem;">
+          Whether you have a question about city services, an idea for Buggy Days, a concern about accessibility, or a vision for Barnesville's future — Mayor Hughes's office is ready to hear from you.
+        </p>
+      </div>
+
+      <form
+        action="https://api.staticforms.dev/submit"
+        method="POST"
+        class="form-card fade-up"
+        style="transition-delay:0.1s"
+        id="contact-form"
+      >
+        <input type="hidden" name="apiKey" value="sf_135631e4fa88dff3c6a2eb58" />
+        <!-- ── EDIT: Replace with your Vercel deployment URL ── -->
+        <input type="hidden" name="redirectTo" value="https://YOUR-VERCEL-URL.vercel.app" />
+        <input type="hidden" name="subject" value="New Contact from Mayor Hughes Official Site — Barnesville, GA" />
+        <input type="text" name="honeypot" style="display:none" tabindex="-1" autocomplete="off" />
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1.25rem;">
+          <div>
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required placeholder="Jane Doe" class="form-input" />
+          </div>
+          <div>
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required placeholder="jane@email.com" class="form-input" />
+          </div>
+        </div>
+
+        <div style="margin-bottom:1.25rem;">
+          <label for="phone">Phone <span style="text-transform:none;letter-spacing:0;font-weight:300;font-size:0.75rem;color:var(--slate-light);">(optional)</span></label>
+          <input type="tel" id="phone" name="phone" placeholder="(770) 555-0100" class="form-input" />
+        </div>
+
+        <div style="margin-bottom:1.25rem;">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" name="subject" required placeholder="e.g., Buggy Days question, accessibility concern, or city service inquiry" class="form-input" />
+        </div>
+
+        <div style="margin-bottom:2rem;">
+          <label for="message">Your Message</label>
+          <textarea id="message" name="message" required rows="5"
+                    placeholder="Share your thoughts, questions, or ideas for Barnesville..."
+                    class="form-input" style="resize:none;"></textarea>
+        </div>
+
+        <button type="submit" class="btn-form-submit">Send Message to Mayor's Office</button>
+
+        <p style="font-size:0.68rem;font-weight:300;color:var(--slate-light);text-align:center;margin-top:1rem;">
+          Your information is kept confidential. This form is ADA Title II accessible — designed for all residents, on all devices.
+        </p>
+      </form>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════ -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-name">Mayor Kelly Hughes · City of Barnesville</div>
+          <div class="footer-sub">Official Digital Office · Barnesville, Georgia · Lamar County · The Buggy Capital of the World</div>
+        </div>
+        <ul class="footer-links">
+          <li><a href="#plan"    class="footer-link">Vision</a></li>
+          <li><a href="#events"  class="footer-link">Events</a></li>
+          <li><a href="#about"   class="footer-link">About</a></li>
+          <li><a href="#contact" class="footer-link">Contact</a></li>
+          <li><a href="#contact" class="footer-support">✉ Contact Mayor Hughes</a></li>
+        </ul>
+      </div>
+      <div class="footer-legal">
+        Paid for by the Kelly Hughes Campaign &nbsp;·&nbsp; [Campaign Treasurer Name], Treasurer<br/>
+        [Campaign Mailing Address] &nbsp;·&nbsp; Barnesville, Georgia &nbsp;·&nbsp; [Zip Code]<br/>
+        <span style="opacity:0.5;">© 2025 Kelly Hughes Campaign. All rights reserved. · ADA Title II Accessible · The Buggy Capital of the World.</span>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ════════════════════════════════════════════
+       JAVASCRIPT
+  ════════════════════════════════════════════ -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <script>
+    // Nav scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    }, { passive: true });
+
+    // Mobile menu
+    const menuBtn    = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+    function closeMobileMenu() { mobileMenu.classList.remove('open'); }
+
+    // Fade-up observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Immediately reveal hero
+    window.addEventListener('load', () => {
+      document.querySelectorAll('#hero .fade-up').forEach(el => el.classList.add('visible'));
+      lucide.createIcons();
+    });
+
+    lucide.createIcons();
+  </script>
+
+</body>
+</html>
